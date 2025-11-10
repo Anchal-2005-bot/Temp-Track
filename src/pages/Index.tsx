@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { WeatherSearch } from "@/components/WeatherSearch";
 import { WeatherDisplay } from "@/components/WeatherDisplay";
@@ -6,7 +6,8 @@ import { useToast } from "@/hooks/use-toast";
 import { Cloud } from "lucide-react";
 
 // OpenWeatherMap API configuration
-const API_KEY = "bd5e378503939dd2e96e1c569a3b7f7f"; // Demo key - users should get their own from openweathermap.org
+// Get your free API key from: https://openweathermap.org/api
+const API_KEY = ""; // Add your OpenWeatherMap API key here
 const BASE_URL = "https://api.openweathermap.org/data/2.5/weather";
 
 interface WeatherData {
@@ -20,6 +21,10 @@ interface WeatherData {
 }
 
 const fetchWeather = async (city: string): Promise<WeatherData> => {
+  if (!API_KEY) {
+    throw new Error("Please add your OpenWeatherMap API key. Get one free at openweathermap.org/api");
+  }
+
   const response = await fetch(
     `${BASE_URL}?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=metric`
   );
@@ -27,6 +32,9 @@ const fetchWeather = async (city: string): Promise<WeatherData> => {
   if (!response.ok) {
     if (response.status === 404) {
       throw new Error("City not found. Please check the spelling and try again.");
+    }
+    if (response.status === 401) {
+      throw new Error("Invalid API key. Please check your OpenWeatherMap API key.");
     }
     throw new Error("Failed to fetch weather data. Please try again later.");
   }
@@ -56,14 +64,16 @@ const Index = () => {
     staleTime: 5 * 60 * 1000, // 5 minutes
   });
 
-  // Handle errors with toast
-  if (error) {
-    toast({
-      title: "Error",
-      description: error instanceof Error ? error.message : "An error occurred",
-      variant: "destructive",
-    });
-  }
+  // Handle errors with toast using useEffect to avoid infinite loop
+  useEffect(() => {
+    if (error) {
+      toast({
+        title: "Error",
+        description: error instanceof Error ? error.message : "An error occurred",
+        variant: "destructive",
+      });
+    }
+  }, [error, toast]);
 
   const handleSearch = (city: string) => {
     setSearchCity(city);
@@ -128,8 +138,17 @@ const Index = () => {
               OpenWeatherMap
             </a>
           </p>
-          <p className="mt-2 text-xs">
-            Note: Using demo API key. For production use, get your own key from openweathermap.org
+          <p className="mt-2 text-xs max-w-2xl mx-auto">
+            <strong>Setup Required:</strong> Add your free OpenWeatherMap API key in{" "}
+            <code className="bg-muted px-1 py-0.5 rounded">src/pages/Index.tsx</code> (line 10).{" "}
+            <a
+              href="https://openweathermap.org/api"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary hover:underline"
+            >
+              Get your free key here
+            </a>
           </p>
         </div>
       </div>
