@@ -47,16 +47,27 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        sidebar: {
-          DEFAULT: "hsl(var(--sidebar-background))",
-          foreground: "hsl(var(--sidebar-foreground))",
-          primary: "hsl(var(--sidebar-primary))",
-          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
-          accent: "hsl(var(--sidebar-accent))",
-          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
-          border: "hsl(var(--sidebar-border))",
-          ring: "hsl(var(--sidebar-ring))",
+        weather: {
+          sunny: "hsl(var(--weather-sunny))",
+          cloudy: "hsl(var(--weather-cloudy))",
+          rainy: "hsl(var(--weather-rainy))",
+          clear: "hsl(var(--weather-clear))",
+          night: "hsl(var(--weather-night))",
         },
+      },
+      backgroundImage: {
+        'gradient-sunny': 'var(--gradient-sunny)',
+        'gradient-cloudy': 'var(--gradient-cloudy)',
+        'gradient-rainy': 'var(--gradient-rainy)',
+        'gradient-clear': 'var(--gradient-clear)',
+        'gradient-default': 'var(--gradient-default)',
+      },
+      boxShadow: {
+        'weather': 'var(--shadow-weather)',
+        'card': 'var(--shadow-card)',
+      },
+      transitionProperty: {
+        'smooth': 'var(--transition-smooth)',
       },
       borderRadius: {
         lg: "var(--radius)",
