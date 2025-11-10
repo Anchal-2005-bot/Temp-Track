@@ -7,7 +7,7 @@ import { Cloud } from "lucide-react";
 
 // OpenWeatherMap API configuration
 // Get your free API key from: https://openweathermap.org/api
-const API_KEY = ""; // Add your OpenWeatherMap API key here
+const API_KEY = "1284bb5bc95fb59b284cc855eb80eb91"; // Add your OpenWeatherMap API key here
 const BASE_URL = "https://api.openweathermap.org/data/2.5/weather";
 
 interface WeatherData {
