@@ -1,63 +1,75 @@
-# Welcome to weather app project
+🌤️ TempTrack – Weather App
 
-## Project info
+A simple, fast, and user-friendly weather application that provides real-time temperature updates and weather conditions for any city in the world.
 
-**URL**: https://lovable.dev/projects/6d25e88f-cf44-4aa2-a527-c279866c4e80
+🚀 Features
 
-## How can I edit this code?
+🌍 Search weather by city name
 
-There are several ways of editing your application.
+🌡️ Real-time temperature, humidity, and wind data
 
-**Use Lovable**
+🌤️ Clear weather condition icons
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/6d25e88f-cf44-4aa2-a527-c279866c4e80) and start prompting.
+📍 Supports location-based weather (optional)
 
-Changes made via Lovable will be committed automatically to this repo.
+⚡ Fast and lightweight UI
 
-**Use your preferred IDE**
+📱 Mobile-responsive design (if applicable)
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+🛠️ Tech Stack
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+Frontend: HTML, CSS, JavaScript
 
-Follow these steps:
+API: OpenWeatherMap API (or the API you used)
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+Version Control: Git & GitHub
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+📦 Installation & Setup
 
-# Step 3: Install the necessary dependencies.
-npm i
+Clone the repository
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+git clone https://github.com/your-username/temptrack.git
 
 
+Navigate into the project
+
+cd temptrack
+
+
+Add your API key
+Replace "YOUR_API_KEY" in the script with your actual OpenWeatherMap API key.
+
+Run the project
+Just open index.html in your browser
+(or use Live Server extension in VS Code)
+
+🧩 How It Works
+
+User enters a city name
+
+App fetches data from the weather API
+
+Displays:
+
+Temperature
+
+Weather condition
+
+Humidity
+
+Wind speed
+
+Icons based on condition
+
+📸 Screenshots
+
+(Add screenshots here if you have)
+
+🤝 Contributing
+
+Pull requests are welcome!
+If you want to suggest improvements:
+
+Open an issue
+
+Create a pull request
